@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Disaster Response Command Centre (DRCC) - National Emergency Operations</title>
+  
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Design System CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div id="app-shell">
+    
+    <!-- ==========================================
+         SIDEBAR NAVIGATION (Linear / Raycast Style)
+         ========================================== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-container">
+          <div class="brand-icon">
+            <i data-lucide="shield-alert"></i>
+          </div>
+          <span class="brand-text">DRCC COMMAND</span>
+        </div>
+        <button class="sidebar-toggle-btn" id="sidebar-toggle" title="Toggle Sidebar">
+          <i data-lucide="panel-left-close"></i>
+        </button>
+      </div>
+
+      <ul class="nav-list">
+        <div class="nav-section-title">Tactical Command</div>
+        <li class="nav-item active" data-target="view-dashboard">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Dashboard</span>
+          <span class="kbd-shortcut">G D</span>
+        </li>
+        <li class="nav-item" data-target="view-incidents">
+          <i data-lucide="flame"></i>
+          <span>Incidents</span>
+          <span class="nav-badge" id="badge-active-incidents">0</span>
+          <span class="kbd-shortcut">G I</span>
+        </li>
+        <li class="nav-item" data-target="view-rescue-teams">
+          <i data-lucide="siren"></i>
+          <span>Rescue Teams</span>
+          <span class="kbd-shortcut">G R</span>
+        </li>
+
+        <div class="nav-section-title">Resources & Logistics</div>
+        <li class="nav-item" data-target="view-shelters">
+          <i data-lucide="tent"></i>
+          <span>Relief Shelters</span>
+        </li>
+        <li class="nav-item" data-target="view-inventory">
+          <i data-lucide="package-search"></i>
+          <span>Relief Inventory</span>
+          <span class="nav-badge" id="badge-low-stock" style="background: rgba(245, 158, 11, 0.2); color: #F59E0B;">!</span>
+        </li>
+
+        <div class="nav-section-title">Civilian Affairs</div>
+        <li class="nav-item" data-target="view-volunteers">
+          <i data-lucide="users"></i>
+          <span>Volunteer Corps</span>
+        </li>
+        <li class="nav-item" data-target="view-missing-persons">
+          <i data-lucide="user-search"></i>
+          <span>Missing Registry</span>
+        </li>
+
+        <div class="nav-section-title">System & Reports</div>
+        <li class="nav-item" data-target="view-reports">
+          <i data-lucide="file-bar-chart"></i>
+          <span>SitRep & Backup</span>
+        </li>
+        <li class="nav-item" data-target="view-users" id="nav-item-users">
+          <i data-lucide="shield-check"></i>
+          <span>Staff Directory</span>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="user-pill" id="user-profile-pill">
+          <div class="avatar" id="user-avatar">A</div>
+          <div class="user-info">
+            <span class="user-name" id="user-display-name">Admin Staff</span>
+            <span class="user-role" id="user-display-role">System Administrator</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==========================================
+         MAIN CONTENT AREA
+         ========================================== -->
+    <div class="main-wrapper">
+      
+      <!-- Layer 1: Emergency Situational Banner -->
+      <div class="emergency-banner">
+        <div class="banner-item">
+          <div class="pulse-dot"></div>
+          <span><strong>DEFCON 2 - RED ALERT:</strong> Cyclone & Flood Operations Active</span>
+        </div>
+        <div class="banner-item">
+          <i data-lucide="cloud-lightning" style="color:#F59E0B; width:16px;"></i>
+          <span>Satellite Feed: Severe Cyclonic Warning (Wind Speed 125 km/h)</span>
+        </div>
+        <div class="banner-item">
+          <i data-lucide="activity" style="color:#10B981; width:16px;"></i>
+          <span>System Uptime: <strong>99.98%</strong> | 14 Officers Online</span>
+        </div>
+      </div>
+
+      <!-- Layer 2: Top Navbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="search-box">
+            <i data-lucide="search"></i>
+            <input type="text" class="search-input" id="global-search" placeholder="Search incidents, teams, shelters... (Ctrl+K)">
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="beacon-badge">
+            <div class="pulse-dot"></div>
+            <span>LIVE INCIDENT STREAM</span>
+          </div>
+          <div class="clock-display" id="live-clock">2026-07-28 00:00:00</div>
+          <button class="btn btn-secondary btn-sm" id="btn-login-modal">
+            <i data-lucide="log-in"></i> <span id="auth-btn-label">Login</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Layer 3: Dynamic Page View Container -->
+      <main class="page-container">
+        
+        <!-- VIEW 1: EXECUTIVE DASHBOARD -->
+        <section class="page-view active" id="view-dashboard">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">National Emergency Operations Dashboard</h1>
+              <p class="page-subtitle">Real-time tactical intelligence, resource allocation, and casualty metrics.</p>
+            </div>
+            <button class="btn btn-primary" onclick="openModal('modal-incident')">
+              <i data-lucide="plus-circle"></i> Log New Incident
+            </button>
+          </div>
+
+          <!-- 4 Stat Cards Grid with Accent Borders & Sparklines -->
+          <div class="grid-4">
+            <div class="card card-border-danger">
+              <div class="stat-card-header">
+                <span class="stat-title">Active Incidents</span>
+                <div class="stat-icon" style="background: rgba(244, 63, 94, 0.15); color: #F43F5E;"><i data-lucide="flame"></i></div>
+              </div>
+              <div class="stat-main">
+                <div class="stat-value" id="kpi-active-incidents">0</div>
+                <span class="trend-badge trend-up"><i data-lucide="trending-up"></i> +14.2%</span>
+              </div>
+              <svg class="sparkline-svg" viewBox="0 0 100 30">
+                <path d="M0,25 Q25,10 50,20 T100,5" fill="none" stroke="#F43F5E" stroke-width="2"/>
+              </svg>
+            </div>
+
+            <div class="card card-border-primary">
+              <div class="stat-card-header">
+                <span class="stat-title">Deployed Rescue Squads</span>
+                <div class="stat-icon" style="background: rgba(59, 130, 246, 0.15); color: #3B82F6;"><i data-lucide="siren"></i></div>
+              </div>
+              <div class="stat-main">
+                <div class="stat-value" id="kpi-deployed-teams">0</div>
+                <span class="trend-badge trend-down"><i data-lucide="trending-down"></i> 85% Active</span>
+              </div>
+              <svg class="sparkline-svg" viewBox="0 0 100 30">
+                <path d="M0,20 Q25,25 50,10 T100,12" fill="none" stroke="#3B82F6" stroke-width="2"/>
+              </svg>
+            </div>
+
+            <div class="card card-border-success">
+              <div class="stat-card-header">
+                <span class="stat-title">Free Shelter Beds</span>
+                <div class="stat-icon" style="background: rgba(16, 185, 129, 0.15); color: #10B981;"><i data-lucide="tent"></i></div>
+              </div>
+              <div class="stat-main">
+                <div class="stat-value" id="kpi-free-beds">0</div>
+                <span class="trend-badge trend-down" style="background:rgba(16,185,129,0.15); color:#10B981;"><i data-lucide="check-circle-2"></i> Available</span>
+              </div>
+              <svg class="sparkline-svg" viewBox="0 0 100 30">
+                <path d="M0,10 Q25,5 50,15 T100,8" fill="none" stroke="#10B981" stroke-width="2"/>
+              </svg>
+            </div>
+
+            <div class="card card-border-warning">
+              <div class="stat-card-header">
+                <span class="stat-title">People Affected</span>
+                <div class="stat-icon" style="background: rgba(245, 158, 11, 0.15); color: #F59E0B;"><i data-lucide="users"></i></div>
+              </div>
+              <div class="stat-main">
+                <div class="stat-value" id="kpi-people-affected">0</div>
+                <span class="trend-badge trend-up"><i data-lucide="alert-triangle"></i> High Scale</span>
+              </div>
+              <svg class="sparkline-svg" viewBox="0 0 100 30">
+                <path d="M0,28 Q25,15 50,22 T100,2" fill="none" stroke="#F59E0B" stroke-width="2"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="grid-2">
+            <div class="card">
+              <h3 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-secondary);">INCIDENT SEVERITY DISTRIBUTION</h3>
+              <div style="height: 240px; position: relative;">
+                <canvas id="chart-incident-severity"></canvas>
+              </div>
+            </div>
+            <div class="card">
+              <h3 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-secondary);">SHELTER OCCUPANCY VS CAPACITY</h3>
+              <div style="height: 240px; position: relative;">
+                <canvas id="chart-shelter-occupancy"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Active Incidents Table Snapshot -->
+          <div class="card table-card">
+            <div class="table-toolbar">
+              <h3 style="font-size: 1rem; font-weight: 700;">Critical Active Incidents Triage Snapshot</h3>
+              <button class="btn btn-secondary btn-sm" onclick="switchTab('view-incidents')">View All Incidents</button>
+            </div>
+            <div class="table-responsive">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th>Incident ID</th>
+                    <th>Type</th>
+                    <th>Location</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Assigned Squad</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboard-incidents-tbody">
+                  <!-- Dynamically Rendered -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: INCIDENTS MANAGEMENT -->
+        <section class="page-view" id="view-incidents">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Emergency Incident Register</h1>
+              <p class="page-subtitle">Log, triage, track, and close active disaster incidents.</p>
+            </div>
+            <button class="btn btn-primary" onclick="openModal('modal-incident')">
+              <i data-lucide="plus-circle"></i> Log New Incident
+            </button>
+          </div>
+
+          <div class="card table-card">
+            <div class="table-toolbar">
+              <input type="text" class="form-control" id="search-incidents-input" placeholder="Search incidents by location or type..." style="width: 300px;">
+            </div>
+            <div class="table-responsive">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Disaster Type</th>
+                    <th>Location</th>
+                    <th>Severity</th>
+                    <th>Affected</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Assigned Squad</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="incidents-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: RESCUE TEAMS -->
+        <section class="page-view" id="view-rescue-teams">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Rescue Teams & Squad Command</h1>
+              <p class="page-subtitle">Field squad deployments, equipment lists, and mission logs.</p>
+            </div>
+            <button class="btn btn-primary" onclick="openModal('modal-rescue')">
+              <i data-lucide="shield-plus"></i> Deploy Rescue Squad
+            </button>
+          </div>
+          <div class="grid-3" id="rescue-teams-grid"></div>
+        </section>
+
+        <!-- VIEW 4: RELIEF SHELTERS -->
+        <section class="page-view" id="view-shelters">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Relief Camps & Shelters</h1>
+              <p class="page-subtitle">Monitor bed capacities, medical staff, food, and water stocks.</p>
+            </div>
+          </div>
+          <div class="grid-2" id="shelters-grid"></div>
+        </section>
+
+        <!-- VIEW 5: RELIEF INVENTORY -->
+        <section class="page-view" id="view-inventory">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Relief Inventory Depot</h1>
+              <p class="page-subtitle">Stock balances for food, water, medicine kits, tents, and fuel.</p>
+            </div>
+          </div>
+          <div class="grid-4" id="inventory-grid"></div>
+        </section>
+
+        <!-- VIEW 6: VOLUNTEERS -->
+        <section class="page-view" id="view-volunteers">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Volunteer Corps Roster</h1>
+              <p class="page-subtitle">Civilian volunteer registration, skill indexing, and duty rosters.</p>
+            </div>
+          </div>
+          <div class="card table-card">
+            <div class="table-responsive">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Skills</th>
+                    <th>Blood</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Duty</th>
+                  </tr>
+                </thead>
+                <tbody id="volunteers-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 7: MISSING PERSONS -->
+        <section class="page-view" id="view-missing-persons">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Missing Person Tracing Registry</h1>
+              <p class="page-subtitle">Track reported missing persons, reuniting status, and guardian contacts.</p>
+            </div>
+          </div>
+          <div class="grid-3" id="missing-grid"></div>
+        </section>
+
+        <!-- VIEW 8: SITREP & BACKUPS -->
+        <section class="page-view" id="view-reports">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Tactical Situation Reports (SitRep) & Maintenance</h1>
+              <p class="page-subtitle">Generate executive briefings and manage JSON backups.</p>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Generate Daily SitRep Briefing</h3>
+              <p style="color: var(--text-secondary); margin: 0.75rem 0 1.25rem; font-size: 0.88rem;">Compile operational metrics across all 8 modules into an executive briefing document.</p>
+              <button class="btn btn-primary" onclick="generateSitRep()"><i data-lucide="file-text"></i> Generate SitRep Now</button>
+            </div>
+            <div class="card">
+              <h3>System Data Backup</h3>
+              <p style="color: var(--text-secondary); margin: 0.75rem 0 1.25rem; font-size: 0.88rem;">Create timestamped ZIP archive of all operational database JSON files.</p>
+              <button class="btn btn-secondary" onclick="createBackup()"><i data-lucide="download"></i> Download ZIP Backup</button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL DIALOGS
+       ========================================== -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal-box" id="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-title">Log New Incident</h3>
+        <button class="modal-close" onclick="closeModal()"><i data-lucide="x"></i></button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container"></div>
+
+  <!-- App Script -->
+  <script src="app.js"></script>
+</body>
+</html>

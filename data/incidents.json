@@ -1,0 +1,44 @@
+[
+    {
+        "incident_id": "INC-104921",
+        "disaster_type": "Flood",
+        "location": "Sector 4, Brahmaputra River Basin",
+        "severity": "Critical",
+        "description": "Flash flood due to cloudburst. 300+ houses submerged.",
+        "people_affected": 450,
+        "date": "2026-07-28",
+        "time": "04:30:00",
+        "assigned_team": "TEAM-883102",
+        "status": "In Progress",
+        "priority": "P1-Critical",
+        "reported_by": "officer1"
+    },
+    {
+        "incident_id": "INC-209411",
+        "disaster_type": "Fire",
+        "location": "Industrial Zone B, Chemical Depot",
+        "severity": "High",
+        "description": "Chemical storage tank explosion and structural fire.",
+        "people_affected": 85,
+        "date": "2026-07-28",
+        "time": "07:15:00",
+        "assigned_team": "Unassigned",
+        "status": "Reported",
+        "priority": "P2-High",
+        "reported_by": "admin"
+    },
+    {
+        "incident_id": "INC-305979",
+        "disaster_type": "Flood",
+        "location": "Sector 4 river",
+        "severity": "Medium",
+        "description": "breakdown",
+        "people_affected": 100,
+        "date": "2026-07-28",
+        "time": "00:53:35",
+        "assigned_team": "Unassigned",
+        "status": "Reported",
+        "priority": "P3-Medium",
+        "reported_by": "admin"
+    }
+]

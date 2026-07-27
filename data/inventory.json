@@ -1,0 +1,66 @@
+[
+    {
+        "item_id": "INV-101",
+        "category": "Medicines",
+        "unit": "Kits",
+        "quantity": 250,
+        "low_stock_threshold": 50,
+        "history": []
+    },
+    {
+        "item_id": "INV-102",
+        "category": "Blankets",
+        "unit": "Pieces",
+        "quantity": 1200,
+        "low_stock_threshold": 200,
+        "history": []
+    },
+    {
+        "item_id": "INV-103",
+        "category": "Food Packets",
+        "unit": "Ration Boxes",
+        "quantity": 3500,
+        "low_stock_threshold": 500,
+        "history": []
+    },
+    {
+        "item_id": "INV-104",
+        "category": "Water Bottles",
+        "unit": "Liters",
+        "quantity": 8500,
+        "low_stock_threshold": 1000,
+        "history": []
+    },
+    {
+        "item_id": "INV-105",
+        "category": "Baby Kits",
+        "unit": "Packs",
+        "quantity": 40,
+        "low_stock_threshold": 100,
+        "history": []
+    },
+    {
+        "item_id": "INV-106",
+        "category": "Tents",
+        "unit": "Units",
+        "quantity": 300,
+        "low_stock_threshold": 50,
+        "history": []
+    },
+    {
+        "item_id": "INV-107",
+        "category": "Sanitary Kits",
+        "unit": "Packs",
+        "quantity": 800,
+        "low_stock_threshold": 150,
+        "history": []
+    },
+    {
+        "item_id": "INV-108",
+        "category": "Fuel",
+        "unit": "Liters",
+        "quantity": 2500,
+        "low_stock_threshold": 500,
+        "history": []
+    }
+]

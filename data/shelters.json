@@ -1,0 +1,26 @@
+[
+    {
+        "shelter_id": "SHL-409121",
+        "name": "Central Model School Relief Camp",
+        "location": "North Sector Road 12",
+        "capacity": 500,
+        "occupancy": 320,
+        "food_stock": 1200,
+        "water_stock": 4500,
+        "medicine_stock": 150,
+        "electricity": "Generator Backup",
+        "medical_staff": 5
+    },
+    {
+        "shelter_id": "SHL-772901",
+        "name": "District Indoor Sports Complex",
+        "location": "South Bypass Highway",
+        "capacity": 1000,
+        "occupancy": 180,
+        "food_stock": 2500,
+        "water_stock": 8000,
+        "medicine_stock": 300,
+        "electricity": "Grid Powered",
+        "medical_staff": 8
+    }
+]

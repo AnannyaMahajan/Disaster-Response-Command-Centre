@@ -1,0 +1,46 @@
+[
+    {
+        "team_id": "TEAM-883102",
+        "leader": "Cmdr. Rajesh Kumar",
+        "members": [
+            "A. Singh",
+            "V. Patel",
+            "M. Das",
+            "S. Roy"
+        ],
+        "vehicle": "NDRF Heavy Amphibious Truck #4",
+        "equipment": [
+            "Inflatable Boats",
+            "Life Jackets",
+            "Diver Gear",
+            "Satellite Comms"
+        ],
+        "availability": "Deployed",
+        "current_incident": "INC-104921",
+        "mission_history": [
+            {
+                "incident_id": "INC-104921",
+                "assigned_at": "2026-07-28 00:44:36",
+                "status": "Active"
+            }
+        ]
+    },
+    {
+        "team_id": "TEAM-552019",
+        "leader": "Capt. Meera Nair",
+        "members": [
+            "P. Joshi",
+            "K. Reddy",
+            "R. Gupta"
+        ],
+        "vehicle": "Tactical Fire Tender & Rescue Rig",
+        "equipment": [
+            "Hydraulic Cutters",
+            "Thermal Cameras",
+            "HAZMAT Suits"
+        ],
+        "availability": "Available",
+        "current_incident": "None",
+        "mission_history": []
+    }
+]

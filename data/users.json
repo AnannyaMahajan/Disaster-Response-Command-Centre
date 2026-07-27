@@ -1,0 +1,32 @@
+[
+    {
+        "username": "admin",
+        "password_hash": "3bbd41d7c196511433106fb6d8c409392cb60e4c9385ba900dc669faa8770473",
+        "salt": "0cdda9a3e1d15e3e7313dcbc789229dc",
+        "role": "Admin",
+        "full_name": "System Administrator",
+        "email": "admin@drcc.gov.in",
+        "created_at": "2026-07-28 00:44:36",
+        "last_login": "2026-07-28 00:45:17"
+    },
+    {
+        "username": "officer1",
+        "password_hash": "408256c008db97d97f1fd99707c6f824eaa2d101598131db12e18f55792f75f3",
+        "salt": "1f6a1b0d225b92af4b87eb02e77b404d",
+        "role": "Incident Officer",
+        "full_name": "Tactical Officer R. Sharma",
+        "email": "officer1@drcc.gov.in",
+        "created_at": "2026-07-28 00:44:36",
+        "last_login": "Never"
+    },
+    {
+        "username": "coord1",
+        "password_hash": "b1ae053247474927cba335c12c7d60932ef7a60fad32c3bd551da97400c5a1da",
+        "salt": "6e7c22a189b2ed635bf9b32af59b6c67",
+        "role": "Volunteer Coordinator",
+        "full_name": "Coordination Lead A. Verma",
+        "email": "coord1@drcc.gov.in",
+        "created_at": "2026-07-28 00:44:36",
+        "last_login": "Never"
+    }
+]
