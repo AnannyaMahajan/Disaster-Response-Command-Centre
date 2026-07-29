@@ -27,5 +27,5 @@ USER appuser
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
     CMD python -c "import utils; utils.JSONDataManager.ensure_directories()" || exit 1
 
-# Launch application
-CMD ["python", "main.py"]
+# Launch application in Web Dashboard mode
+CMD ["python", "main.py", "--web"]
