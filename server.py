@@ -260,8 +260,7 @@ class DRCCRequestHandler(http.server.SimpleHTTPRequestHandler):
 def start_server(port: int = PORT):
     """Start HTTP REST API and Static Dashboard web server."""
     WEB_DIR.mkdir(parents=True, exist_ok=True)
-    socketserver.TCPServer.allow_reuse_address = True
-    with socketserver.TCPServer(("0.0.0.0", port), DRCCRequestHandler) as httpd:
+    with http.server.HTTPServer(("0.0.0.0", port), DRCCRequestHandler) as httpd:
         print(f"\n=======================================================")
         print(f" DRCC ENTERPRISE WEB DASHBOARD SERVER RUNNING")
         print(f" Access Dashboard at: http://localhost:{port}")
